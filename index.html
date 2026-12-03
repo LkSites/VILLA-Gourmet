@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Gourmet | Hamburgueria • Lancheria • Choperia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="brand">
+                <img src="logo.jpg" alt="Logo Villa Gourmet" class="brand-logo" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <span class="brand-title">VILLA</span>
+                    <span class="brand-sub">Gourmet</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#cardapio">Cardápio & Delivery</a>
+                <a href="#experiencia">A Casa</a>
+                <a href="#reservas">Reservas</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleAdminModal()" title="Gerenciar Cardápio">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Pedido</span>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-icons">
+                    <i class="fa-solid fa-beer-mug-empty"></i>
+                    <i class="fa-solid fa-burger"></i>
+                    <i class="fa-solid fa-martini-glass-citrus"></i>
+                </div>
+                <span class="tagline">HAMBURGUERIA • LANCHERIA • CHOPERIA</span>
+                <h1>Sabor artesanal, chope trincando e bons momentos</h1>
+                <p>Burgers suculentos preparados na brasa, lanches completos, porções generosas, drinks autorais e chope gelado servido no ponto perfeito.</p>
+                <div class="hero-buttons">
+                    <a href="#cardapio" class="btn btn-gold">Fazer Pedido Online</a>
+                    <a href="#reservas" class="btn btn-outline">Reservar Mesa</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaques da Casa -->
+    <section id="experiencia" class="highlights">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <i class="fa-solid fa-fire-burner"></i>
+                    <h3>Burgers na Brasa</h3>
+                    <p>Blends selecionados diariamente, pão brioche selado na manteiga e molhos exclusivos da casa.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fa-solid fa-beer-mug-empty"></i>
+                    <h3>Choperia & Drinks</h3>
+                    <p>Torneiras de chope sempre trincando e coquetelaria clássica e autoral para acompanhar a noite.</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fa-solid fa-motorcycle"></i>
+                    <h3>Delivery Rápido</h3>
+                    <p>Peça direto pelo nosso cardápio digital e receba seu lanche quentinho no conforto de casa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cardápio / Loja Online -->
+    <section id="cardapio" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Cardápio Digital</span>
+                <h2>Escolha seu pedido</h2>
+                <p>Adicione seus itens favoritos à sacola e envie seu pedido direto para o nosso WhatsApp</p>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters">
+                <button class="filter-btn active" onclick="filtrarItens('todos', this)">Todos</button>
+                <button class="filter-btn" onclick="filtrarItens('burgers', this)">Hambúrgueres</button>
+                <button class="filter-btn" onclick="filtrarItens('lanches', this)">Lanches & Porções</button>
+                <button class="filter-btn" onclick="filtrarItens('chopes', this)">Chopes & Drinks</button>
+                <button class="filter-btn" onclick="filtrarItens('bebidas', this)">Bebidas & Sobremesas</button>
+            </div>
+
+            <!-- Lista de Produtos -->
+            <div id="menu-grid" class="menu-grid"></div>
+        </div>
+    </section>
+
+    <!-- Sobre / Ambiente -->
+    <section class="about-section">
+        <div class="container about-grid">
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" alt="Hambúrguer Artesanal Villa Gourmet" class="img-main">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80" alt="Choperia e Drinks" class="img-sub">
+            </div>
+            <div class="about-text">
+                <span class="section-tag">Nossa Essência</span>
+                <h2>O ponto de encontro perfeito para quem ama comer bem</h2>
+                <p>Na <strong>Villa Gourmet</strong>, unimos a qualidade da hambúrgueria artesanal com o clima descontraído de choperia e lancheria. Seja para um happy hour com chope gelado, um drink especial ou aquele lanche completo em família, cada detalhe é preparado na hora.</p>
+                <ul class="about-list">
+                    <li><i class="fa-solid fa-check"></i> Ingredientes frescos e carnes selecionadas</li>
+                    <li><i class="fa-solid fa-check"></i> Ambiente climatizado e espaço para grupos</li>
+                    <li><i class="fa-solid fa-check"></i> Retirada no balcão ou entrega rápida</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Reservas -->
+    <section id="reservas" class="booking-section">
+        <div class="container booking-box">
+            <div class="booking-info">
+                <span class="section-tag">Aniversários & Happy Hour</span>
+                <h2>Garanta sua mesa na Villa Gourmet</h2>
+                <p>Vai comemorar ou reunir a galera? Faça sua reserva antecipada pelo WhatsApp sem complicação.</p>
+            </div>
+            <form id="booking-form" class="booking-form">
+                <input type="text" id="res-nome" placeholder="Seu nome" required>
+                <input type="number" id="res-pessoas" placeholder="Nº de pessoas" min="1" required>
+                <input type="date" id="res-data" required>
+                <input type="time" id="res-hora" required>
+                <button type="submit" class="btn btn-gold">
+                    <i class="fa-brands fa-whatsapp"></i> Solicitar Reserva
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer id="contato" class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 class="footer-logo">VILLA <span>Gourmet</span></h3>
+                <p class="footer-tagline">HAMBURGUERIA • LANCHERIA • CHOPERIA</p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/5555999999999" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Horário de Atendimento</h4>
+                <p>Terça a Quinta: 18h30 às 23h30</p>
+                <p>Sexta e Sábado: 18h30 às 01h00</p>
+                <p>Domingo: 18h30 às 23h00</p>
+            </div>
+            <div>
+                <h4>Onde Estamos</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Rua Principal, 450 - Centro</p>
+                <p><i class="fa-solid fa-phone"></i> (55) 99999-9999</p>
+                <a href="https://maps.google.com" target="_blank" class="map-link">Abrir no Google Maps →</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Villa Gourmet. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Carrinho Lateral (Sacola de Pedido) -->
+    <div id="cart-overlay" class="overlay" onclick="toggleCart()"></div>
+    <aside id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Seu Pedido</h3>
+            <button onclick="toggleCart()" class="close-btn">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total do Pedido:</span>
+                <strong id="cart-total-price">R$ 0,00</strong>
+            </div>
+            <input type="text" id="client-name" placeholder="Seu nome *" class="checkout-input">
+            <select id="delivery-type" class="checkout-input" onchange="toggleAddressField()">
+                <option value="Entrega (Delivery)">Entrega (Delivery)</option>
+                <option value="Retirada no Balcão">Retirada no Balcão</option>
+            </select>
+            <input type="text" id="client-address" placeholder="Rua, número e bairro *" class="checkout-input">
+            <input type="text" id="order-notes" placeholder="Observações (ex: sem cebola, ponto da carne)" class="checkout-input">
+            <select id="payment-method" class="checkout-input">
+                <option value="Pix">Pagamento via Pix</option>
+                <option value="Cartão de Crédito/Débito">Cartão na Entrega/Balcão</option>
+                <option value="Dinheiro">Dinheiro</option>
+            </select>
+            <button onclick="enviarPedidoWhatsApp()" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Finalizar no WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal Admin (Adicionar/Gerenciar Itens) -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Gerenciar Cardápio</h3>
+                <button onclick="toggleAdminModal()" class="close-btn">&times;</button>
+            </div>
+            <form id="add-item-form">
+                <input type="text" id="item-name" placeholder="Nome do prato ou bebida" required>
+                <input type="text" id="item-desc" placeholder="Descrição / ingredientes" required>
+                <input type="number" id="item-price" step="0.01" placeholder="Preço (ex: 34.90)" required>
+                <select id="item-category" required>
+                    <option value="burgers">Hambúrgueres</option>
+                    <option value="lanches">Lanches & Porções</option>
+                    <option value="chopes">Chopes & Drinks</option>
+                    <option value="bebidas">Bebidas & Sobremesas</option>
+                </select>
+                <input type="url" id="item-image" placeholder="Link da foto (https://...)" required>
+                <button type="submit" class="btn btn-gold" style="width: 100%;">Adicionar ao Cardápio</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
